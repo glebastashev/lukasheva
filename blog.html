@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Блог — Дарья Лукашева | Инсайты о бальных танцах</title>
+    <meta name="description"
+        content="Авторские статьи о здоровой биомеханике, психологии победителей и турнирных стратегиях. 15 лет опыта в профессиональном спорте." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <style>
+        .blog-hero {
+            padding: 160px 0 80px;
+            background: var(--color-dark);
+            text-align: center;
+        }
+
+        .blog-hero h1 {
+            color: var(--color-white);
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        .blog-hero h2 {
+            font-family: var(--font-body);
+            font-size: 17px;
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: 0;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.7;
+            max-width: 600px;
+            margin: 0 auto 48px;
+        }
+
+        /* Filter tabs */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-bottom: 48px;
+        }
+
+        .filter-btn {
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.6);
+            background: transparent;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--color-accent);
+            border-color: var(--color-accent);
+            color: var(--color-white);
+        }
+
+        /* Articles grid */
+        .articles-section {
+            padding: var(--section-py) 0;
+            background: var(--color-bg);
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .article-card {
+            background: var(--color-white);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all var(--transition) !important;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .article-card__image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--color-accent), #1a5550);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+        }
+
+        .article-card__image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .article-card:hover .article-card__image img {
+            transform: scale(1.05);
+        }
+
+        .article-card__body {
+            padding: 28px 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-card__meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .article-card__tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(16, 61, 57, 0.08);
+            color: var(--color-accent);
+        }
+
+        .article-card__date {
+            font-size: 12px;
+            color: #bbb;
+        }
+
+        .article-card h3 {
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0;
+            text-transform: none;
+            line-height: 1.45;
+            color: var(--color-dark);
+            margin-bottom: 12px;
+        }
+
+        .article-card p {
+            font-size: 14px;
+            color: var(--color-text-muted);
+            line-height: 1.65;
+            flex: 1;
+        }
+
+        .article-card__link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-top: 20px;
+            transition: gap var(--transition);
+        }
+
+        .article-card__link:hover {
+            gap: 10px;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            padding: var(--section-py) 0;
+            background: var(--color-dark);
+        }
+
+        .newsletter__inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .newsletter h2 {
+            color: var(--color-white);
+            margin-bottom: 16px;
+        }
+
+        .newsletter p {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .newsletter-form {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+        }
+
+        .newsletter-form .form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .newsletter-form .privacy {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.35);
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 1024px) {
+            .articles-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .newsletter__inner {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-hero {
+                padding: 120px 0 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <script>
+        (function () {
+            const dot = document.getElementById('cursorDot');
+            const glow = document.getElementById('cursorGlow');
+            let mx = 0, my = 0, gx = 0, gy = 0;
+            document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; });
+            function animateGlow() { gx += (mx - gx) * 0.12; gy += (my - gy) * 0.12; glow.style.left = gx + 'px'; glow.style.top = gy + 'px'; requestAnimationFrame(animateGlow); }
+            animateGlow();
+            document.querySelectorAll('a, button, .btn').forEach(el => { el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover')); el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover')); });
+        })();
+    </script>
+
+    <header class="header">
+        <div class="header__inner">
+            <a href="index.html" class="header__logo">Дарья <span>Лукашева</span></a>
+            <nav class="header__nav">
+                <a href="index.html">Главная</a>
+                <a href="services.html">Услуги</a>
+                <a href="blog.html" class="active">Блог</a>
+                <a href="about.html">Обо мне</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+            <div class="header__actions">
+                <a href="#" data-modal-open class="btn btn--primary">Записаться</a>
+                <a href="#" class="btn-login btn-login--icon" title="Личный кабинет" aria-label="Личный кабинет">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg>
+                </a>
+                <div class="burger" id="burger"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </header>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu__close" id="mobileClose">✕</div>
+        <a href="index.html">Главная</a>
+        <a href="services.html">Услуги</a>
+        <a href="blog.html">Блог</a>
+        <a href="about.html">Обо мне</a>
+        <a href="contacts.html">Контакты</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="blog-hero">
+        <div class="container">
+            <span class="section-label" style="color:rgba(255,255,255,0.4);" data-animate>База знаний</span>
+            <h1 class="fade-up fade-up--delay-1">Прогрессивный взгляд на бальные танцы: инсайты и разборы от наставника
+                чемпионов</h1>
+            <h2 class="fade-up fade-up--delay-2">Авторские статьи о здоровой биомеханике, психологии победителей и
+                турнирных стратегиях, основанные на 15-летнем опыте в профессиональном спорте.</h2>
+            <div class="filter-bar fade-up fade-up--delay-3">
+                <button class="filter-btn active" data-filter="all">Все статьи</button>
+                <button class="filter-btn" data-filter="parents">Родителям</button>
+                <button class="filter-btn" data-filter="athletes">Спортсменам и Тренерам</button>
+                <button class="filter-btn" data-filter="psychology">Психология и Биомеханика</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTICLES -->
+    <section class="articles-section">
+        <div class="container">
+            <div class="articles-grid">
+
+                <div class="article-card" data-category="parents" data-animate data-delay="1">
+                    <div class="article-card__image">🦴</div>
+                    <div class="article-card__body">
+                        <div class="article-card__meta">
+                            <span class="article-card__tag">Родителям</span>
+                            <span class="article-card__date">Февраль 2026</span>
+                        </div>
+                        <h3>Тренер с 15-ти летним опытом раскрывает: 90% проблем с детской осанкой начинаются не за
+                            партой, а в телефоне (и как
+                            танцы это решают)</h3>
+                        <p>Виртуальный мир забирает здоровье. Как мы даём ребёнку реальную цель в офлайне и
+                            восстанавливаем правильную биомеханику тела без медицинских корсетов.</p>
+                        <a href="#" class="article-card__link">Читать далее →</a>
+                    </div>
+                </div>
+
+                <div class="article-card" data-category="psychology" data-animate data-delay="2">
+                    <div class="article-card__image" style="background: linear-gradient(135deg, #1a1a1a, #2d2d2d);">🧠
+                    </div>
+                    <div class="article-card__body">
+                        <div class="article-card__meta">
+                            <span class="article-card__tag">Психология</span>
+                            <span class="article-card__date">Февраль 2026</span>
+                        </div>
+                        <h3>Почему крик тренера убивает потенциал: как мы доводим спортсменов до финалов без слёз и
+                            выгорания</h3>
+                        <p>В спорте привыкли добиваться результатов через абьюз. Разбираем, почему прогрессивный подход
+                            работает в 3 раза эффективнее устаревших методов.</p>
+                        <a href="#" class="article-card__link">Читать далее →</a>
+                    </div>
+                </div>
+
+                <div class="article-card" data-category="parents" data-animate data-delay="3">
+                    <div class="article-card__image" style="background: linear-gradient(135deg, #0a3330, #1a5550);">👑
+                    </div>
+                    <div class="article-card__body">
+                        <div class="article-card__meta">
+                            <span class="article-card__tag">Родителям</span>
+                            <span class="article-card__date">Январь 2026</span>
+                        </div>
+                        <h3>5 главных мифов о мальчиках в бальных танцах: как паркет воспитывает мужскую подачу и
+                            железный характер</h3>
+                        <p>Развеиваем страхи пап и мам. Танец — это не про «женственность», это про статус, лидерство и
+                            абсолютный контроль за свою партнёршу на паркете и в жизни.</p>
+                        <a href="#" class="article-card__link">Читать далее →</a>
+                    </div>
+                </div>
+
+                <div class="article-card" data-category="psychology" data-animate data-delay="1">
+                    <div class="article-card__image" style="background: linear-gradient(135deg, #111827, #1e3a5f);">🔬
+                    </div>
+                    <div class="article-card__body">
+                        <div class="article-card__meta">
+                            <span class="article-card__tag">Биомеханика</span>
+                            <span class="article-card__date">Январь 2026</span>
+                        </div>
+                        <h3>Секрет здорового чемпионства: почему при вальгусе и косолапости мы сначала идём к остеопату,
+                            а не усиливаем нагрузки</h3>
+                        <p>Стандартные перегрузки могут навредить. Как работает комплексная команда (наставник +
+                            массажист + остеопат) для создания безопасного фундамента.</p>
+                        <a href="#" class="article-card__link">Читать далее →</a>
+                    </div>
+                </div>
+
+                <div class="article-card" data-category="parents" data-animate data-delay="2">
+                    <div class="article-card__image" style="background: linear-gradient(135deg, #2a1a0a, #5a3810);">🎯
+                    </div>
+                    <div class="article-card__body">
+                        <div class="article-card__meta">
+                            <span class="article-card__tag">Родителям</span>
+                            <span class="article-card__date">Декабрь 2025</span>
+                        </div>
+                        <h3>Ребёнок быстро бросает кружки? Как выстроить дорожную карту так, чтобы он сам собирал сумку
+                            на тренировку</h3>
+                        <p>Страх потратить деньги зря знаком всем родителям. Раскрываем секрет турнирной стратегии, при
+                            которой ученик всегда видит свой прогресс.</p>
+                        <a href="#" class="article-card__link">Читать далее →</a>
+                    </div>
+                </div>
+
+                <div class="article-card" data-category="athletes" data-animate data-delay="3">
+                    <div class="article-card__image" style="background: linear-gradient(135deg, #0a0a1a, #1a1a3a);">🏆
+                    </div>
+                    <div class="article-card__body">
+                        <div class="article-card__meta">
+                            <span class="article-card__tag">Спортсменам</span>
+                            <span class="article-card__date">Декабрь 2025</span>
+                        </div>
+                        <h3>Чемпион с 15-летним стажем показывает: всего одна ошибка при выборе турнира стоит паре
+                            нескольких лет карьеры</h3>
+                        <p>Больше соревнований — не значит лучше. Как правильно выстраивать турнирный маршрут (~10
+                            стартов в год), чтобы получать звания быстрее.</p>
+                        <a href="#" class="article-card__link">Читать далее →</a>
+                    </div>
+                </div>
+
+                <div class="article-card" data-category="athletes" data-animate data-delay="1">
+                    <div class="article-card__image" style="background: linear-gradient(135deg, #0d1f1d, #103d39);">💻
+                    </div>
+                    <div class="article-card__body">
+                        <div class="article-card__meta">
+                            <span class="article-card__tag">Тренерам и Профи</span>
+                            <span class="article-card__date">Ноябрь 2025</span>
+                        </div>
+                        <h3>Что скрывают топовые наставники: как системная онлайн-база ускоряет рост спортсмена даже на
+                            расстоянии</h3>
+                        <p>Обзор форматов работы для иногородних пар и тренеров. Почему глубокая академическая база
+                            стандарта в онлайн-формате стала новым трендом.</p>
+                        <a href="#" class="article-card__link">Читать далее →</a>
+                    </div>
+                </div>
+
+                <div class="article-card" data-category="psychology" data-animate data-delay="2">
+                    <div class="article-card__image" style="background: linear-gradient(135deg, #1a0a2a, #3a1a5a);">🎭
+                    </div>
+                    <div class="article-card__body">
+                        <div class="article-card__meta">
+                            <span class="article-card__tag">Психология</span>
+                            <span class="article-card__date">Ноябрь 2025</span>
+                        </div>
+                        <h3>Страх сцены или нехватка базы? Почему сильные пары «сыпятся» на международных стартах и как
+                            это исправить</h3>
+                        <p>Ментальное состояние решает 50% успеха. Разбираем, как прорабатывать психологические блоки
+                            перед выходом на паркет на крупных турнирах.</p>
+                        <a href="#" class="article-card__link">Читать далее →</a>
+                    </div>
+                </div>
+
+                <div class="article-card" data-category="athletes" data-animate data-delay="3">
+                    <div class="article-card__image" style="background: linear-gradient(135deg, #0a1a1a, #1a3a3a);">💍
+                    </div>
+                    <div class="article-card__body">
+                        <div class="article-card__meta">
+                            <span class="article-card__tag">Мероприятия</span>
+                            <span class="article-card__date">Октябрь 2025</span>
+                        </div>
+                        <h3>Постановщик Венского бала рассказал: почему шаблонный свадебный танец больше не работает в
+                            2025 году</h3>
+                        <p>Забудьте заученные движения из YouTube. Как индивидуальная хореография раскрывает характер
+                            пары и превращает свадебный танец в настоящую режиссуру эмоций.</p>
+                        <a href="#" class="article-card__link">Читать далее →</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter__inner">
+                <div data-animate>
+                    <span class="section-label" style="color:rgba(255,255,255,0.4);">Закрытая рассылка</span>
+                    <h2>Хотите получать разборы турниров и статьи первыми?</h2>
+                    <p>Оставьте ваш email, чтобы присоединиться к закрытой рассылке Дарьи. Только глубокая аналитика,
+                        советы по биомеханике и анонсы тренировочных сборов.</p>
+                </div>
+                <div class="newsletter-form" data-animate data-delay="2">
+                    <form class="capture-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label style="color:rgba(255,255,255,0.5);">Ваше имя</label>
+                                <input type="text" class="form-input form-input--dark" placeholder="Как вас зовут?"
+                                    required />
+                            </div>
+                            <div class="form-group">
+                                <label style="color:rgba(255,255,255,0.5);">Email</label>
+                                <input type="email" class="form-input form-input--dark" placeholder="your@email.com"
+                                    required />
+                            </div>
+                            <button type="submit" class="btn btn--primary w-full" style="justify-content:center;">
+                                Подписаться на инсайты
+                            </button>
+                            <p class="privacy">Только полезный контент. Никакого спама. Можно отписаться в любой момент.
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner">
+                <div>
+                    <div class="footer__logo">Дарья <span>Лукашева</span></div>
+                    <p class="footer__desc">Авторский блог о бальных танцах, биомеханике и психологии победителей.</p>
+                    <div class="footer__social" style="margin-top:24px;">
+                        <a href="https://www.instagram.com/dasha.dancesport/" target="_blank" title="Instagram">📷</a>
+                        <a href="#" title="WhatsApp">💬</a>
+                        <a href="#" title="Telegram">✈️</a>
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <h4>Меню</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="services.html">Услуги</a></li>
+                        <li><a href="blog.html">Блог</a></li>
+                        <li><a href="about.html">Обо мне</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4>Рубрики блога</h4>
+                    <ul>
+                        <li>Родителям</li>
+                        <li>Спортсменам</li>
+                        <li>Психология</li>
+                        <li>Биомеханика</li>
+                        <li>Мероприятия</li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li>📍 Алматы, Самал 2, Legend</li>
+                        <li><a href="tel:+77077628263">+7 (707) 762-82-63</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Telegram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>© 2026 Дарья Лукашева. Все права защищены.</p>
+                <p><a href="#" style="color:rgba(255,255,255,0.35);">Политика конфиденциальности</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/main.js"></script>
+</body>
+
+</html>

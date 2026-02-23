@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Контакты — Дарья Лукашева | Записаться на диагностику</title>
+    <meta name="description"
+        content="Свяжитесь с Дарьей Лукашевой. Зал Legend, Алматы Самал 2. Записаться на диагностику и получить план развития." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <style>
+        /* Contacts hero */
+        .contacts-hero {
+            padding: 120px 0 0;
+            background: var(--color-white);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .contacts-hero__inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+            padding: 40px 0 80px;
+        }
+
+        .contacts-info {
+            padding-top: 20px;
+        }
+
+        .contacts-info h1 {
+            margin-bottom: 20px;
+            line-height: 1.05;
+        }
+
+        .contacts-info__trigger {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--color-text-muted);
+            margin-bottom: 48px;
+        }
+
+        .contacts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 24px;
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            transition: all var(--transition);
+            text-decoration: none;
+            color: var(--color-dark);
+        }
+
+        .contact-item:hover {
+            border-color: var(--color-accent);
+            background: rgba(16, 61, 57, 0.03);
+            transform: translateX(6px);
+        }
+
+        .contact-item__icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(16, 61, 57, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+
+
+        .contact-item__label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            margin-bottom: 2px;
+        }
+
+        .contact-item__value {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--color-dark);
+        }
+
+        .contacts-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border: 1px solid var(--color-border);
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-dark);
+            text-decoration: none;
+            transition: all var(--transition);
+        }
+
+        .social-btn:hover {
+            background: var(--color-dark);
+            border-color: var(--color-dark);
+            color: var(--color-white);
+        }
+
+        /* Contact form */
+        .contact-form-block {
+            background: var(--color-bg);
+            border-radius: 28px;
+            padding: 48px 40px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .contact-form-block h2 {
+            font-size: clamp(20px, 2vw, 28px);
+            margin-bottom: 32px;
+        }
+
+        .contact-form-block .form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-form-block .privacy {
+            font-size: 12px;
+            color: var(--color-text-muted);
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .scarcity-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px 18px;
+            background: rgba(16, 61, 57, 0.06);
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .scarcity-note__dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            flex-shrink: 0;
+            margin-top: 6px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: .4;
+            }
+        }
+
+        .scarcity-note__text {
+            font-size: 13px;
+            color: var(--color-accent);
+            font-weight: 500;
+            line-height: 1.55;
+        }
+
+        /* Map section */
+        .map-section {
+            padding: 0;
+            background: var(--color-bg);
+        }
+
+        .map-section__inner {
+            position: relative;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 520px;
+            background: #e0e0e0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e8ede8, #d0dcd0);
+            font-size: 14px;
+            color: #666;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .map-placeholder span {
+            font-size: 48px;
+        }
+
+        .map-placeholder a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--color-accent);
+            color: var(--color-white);
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background var(--transition);
+        }
+
+        .map-placeholder a:hover {
+            background: var(--color-accent-dark);
+        }
+
+        .map-card {
+            position: relative;
+            margin: 0 auto;
+            max-width: 420px;
+            width: 100%;
+            background: var(--color-white);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
+            z-index: 2;
+        }
+
+        .map-card h3 {
+            font-size: 16px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .map-card__details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .map-card__detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--color-text-muted);
+        }
+
+        .map-card__detail strong {
+            color: var(--color-dark);
+        }
+
+        /* Infrastructure info under map */
+        .infra-note {
+            padding: 60px 0;
+            background: var(--color-dark);
+        }
+
+        .infra-note__inner {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .infra-feat {
+            text-align: center;
+            padding: 28px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+        }
+
+        .infra-feat__icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .infra-feat h4 {
+            font-family: var(--font-heading);
+            font-size: 14px;
+            text-transform: uppercase;
+            color: var(--color-white);
+            margin-bottom: 6px;
+        }
+
+        .infra-feat p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        @media (max-width: 1024px) {
+            .contacts-hero__inner {
+                grid-template-columns: 1fr;
+                gap: 48px;
+                min-height: auto;
+            }
+
+            .contacts-hero {
+                min-height: auto;
+                padding: 120px 0 60px;
+            }
+
+            .contact-form-block {
+                position: static;
+            }
+
+            .infra-note__inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .map-card {
+                position: static;
+                margin: 24px;
+            }
+
+            .map-frame {
+                height: 360px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .infra-note__inner {
+                grid-template-columns: 1fr;
+            }
+
+            .contacts-social {
+                flex-wrap: wrap;
+            }
+
+            .contact-form-block {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <script>
+        (function () {
+            const dot = document.getElementById('cursorDot');
+            const glow = document.getElementById('cursorGlow');
+            let mx = 0, my = 0, gx = 0, gy = 0;
+            document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; });
+            function animateGlow() { gx += (mx - gx) * 0.12; gy += (my - gy) * 0.12; glow.style.left = gx + 'px'; glow.style.top = gy + 'px'; requestAnimationFrame(animateGlow); }
+            animateGlow();
+            document.querySelectorAll('a, button, .btn').forEach(el => { el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover')); el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover')); });
+        })();
+    </script>
+
+    <header class="header">
+        <div class="header__inner">
+            <a href="index.html" class="header__logo">Дарья <span>Лукашева</span></a>
+            <nav class="header__nav">
+                <a href="index.html">Главная</a>
+                <a href="services.html">Услуги</a>
+                <a href="blog.html">Блог</a>
+                <a href="about.html">Обо мне</a>
+                <a href="contacts.html" class="active">Контакты</a>
+            </nav>
+            <div class="header__actions">
+                <a href="#" data-modal-open class="btn btn--primary">Записаться</a>
+                <div class="burger" id="burger"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </header>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu__close" id="mobileClose">✕</div>
+        <a href="index.html">Главная</a>
+        <a href="services.html">Услуги</a>
+        <a href="blog.html">Блог</a>
+        <a href="about.html">Обо мне</a>
+        <a href="contacts.html" class="active">Контакты</a>
+        <a href="#" data-modal-open class="btn btn--primary mt-32">Записаться</a>
+    </div>
+
+    <!-- CONTACTS HERO -->
+    <section class="contacts-hero" id="form">
+        <div class="container">
+            <div class="contacts-hero__inner">
+
+                <!-- Left: Info -->
+                <div class="contacts-info" data-animate>
+                    <span class="section-label">Сделайте первый шаг</span>
+                    <h1>Сделайте первый шаг к медалям: свяжитесь с нами</h1>
+                    <p class="contacts-info__trigger">
+                        Построение системной спортивной карьеры требует полного погружения наставника. На данный момент
+                        загрузка составляет ~25 действующих спортсменов. Количество новых мест на персональное ведение и
+                        консультации строго ограничено.
+                    </p>
+                    <div class="contacts-list">
+                        <a href="tel:+77077628263" class="contact-item">
+                            <div class="contact-item__icon">📞</div>
+                            <div class="contact-item__body">
+                                <div class="contact-item__label">Телефон / WhatsApp</div>
+                                <div class="contact-item__value">+7 (707) 762-82-63</div>
+                            </div>
+                        </a>
+                        <a href="https://t.me/daryalukasheva" class="contact-item">
+                            <div class="contact-item__icon">✈️</div>
+                            <div class="contact-item__body">
+                                <div class="contact-item__label">Telegram</div>
+                                <div class="contact-item__value">@daryalukasheva</div>
+                            </div>
+                        </a>
+                        <a href="https://www.instagram.com/dasha.dancesport/" class="contact-item">
+                            <div class="contact-item__icon">📷</div>
+                            <div class="contact-item__body">
+                                <div class="contact-item__label">Instagram</div>
+                                <div class="contact-item__value">@dasha.dancesport</div>
+                            </div>
+                        </a>
+                        <div class="contact-item" style="cursor:default;">
+                            <div class="contact-item__icon">📍</div>
+                            <div class="contact-item__body">
+                                <div class="contact-item__label">Зал</div>
+                                <div class="contact-item__value">Алматы, мкр. Самал 2<br>Профессиональный зал «Legend»
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contacts-social">
+                        <a href="#" class="social-btn">💬 WhatsApp</a>
+                        <a href="#" class="social-btn">✈️ Telegram</a>
+                        <a href="#" class="social-btn">📷 Instagram</a>
+                    </div>
+                </div>
+
+                <!-- Right: Form -->
+                <div class="contact-form-block" data-animate data-delay="2">
+                    <span class="section-label">Диагностика и консультация</span>
+                    <h2>Запись на диагностику и консультацию</h2>
+                    <div class="scarcity-note">
+                        <div class="scarcity-note__dot"></div>
+                        <p class="scarcity-note__text">На данный момент наставник ведёт ~25 спортсменов. Количество
+                            новых мест строго ограничено.</p>
+                    </div>
+                    <form class="capture-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Ваше имя</label>
+                                <input type="text" class="form-input" placeholder="Как вас зовут?" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Телефон или мессенджер</label>
+                                <input type="tel" class="form-input" placeholder="+7 (___) ___-__-__" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Кого планируете тренировать?</label>
+                                <select class="form-input" required>
+                                    <option value="">Выберите вариант</option>
+                                    <option>Спорт. пары и соло 5+ лет</option>
+                                    <option>Онлайн-программа / разбор видео</option>
+                                    <option>Постановка танца / хореография</option>
+                                    <option>Для тренеров</option>
+                                    <option>Другой запрос</option>
+                                </select>
+                            </div>
+
+                            <!-- Условные поля -->
+                            <div class="modal-conditional">
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Возраст обучающегося</label>
+                                    <input type="text" class="form-input" name="age"
+                                        placeholder="Например: 8 лет или 25 лет" />
+                                </div>
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Опыт в танцевальном спорте</label>
+                                    <select class="form-input" name="experience">
+                                        <option value="">Выберите опыт</option>
+                                        <option value="no">Нет опыта — начинаем с нуля</option>
+                                        <option value="1y">До 1 года</option>
+                                        <option value="1-3y">1–3 года</option>
+                                        <option value="3-7y">3–7 лет</option>
+                                        <option value="7y+">Более 7 лет</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Направление</label>
+                                    <select class="form-input" name="direction">
+                                        <option value="">Выберите направление</option>
+                                        <option value="standard">Европейская программа (Стандарт)</option>
+                                        <option value="latin">Латиноамериканская программа (Латина)</option>
+                                        <option value="both">Оба направления</option>
+                                        <option value="other-dir">Другое</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Опишите ваш запрос (опционально)</label>
+                                <textarea class="form-input"
+                                    placeholder="Расскажите подробнее о вашей ситуации и целях..." rows="4"
+                                    style="resize:vertical;"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn--primary w-full btn--lg"
+                                style="justify-content:center;">
+                                Забронировать время
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    style="width:16px;height:16px;">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </button>
+                            <p class="privacy">Отправляя заявку, вы даёте согласие на обработку персональных данных в
+                                соответствии с <a href="#" style="color:var(--color-accent);">политикой
+                                    конфиденциальности</a>.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="map-section">
+        <div class="map-section__inner"
+            style="display:flex; align-items:center; justify-content:center; padding:60px 24px;">
+            <div class="map-card" style="max-width:420px; width:100%; margin:0 auto;">
+                <h3>Зал Legend</h3>
+                <div class="map-card__details">
+                    <div class="map-card__detail">
+                        📍
+                        <span>г. Алматы, мкр. Самал 2</span>
+                    </div>
+                    <div class="map-card__detail">
+                        🏟️
+                        <span><strong>250 кв.м.</strong> профессионального паркета</span>
+                    </div>
+                    <div class="map-card__detail">
+                        🅿️
+                        <span>Удобная парковка для родителей</span>
+                    </div>
+                    <div class="map-card__detail">
+                        🛀
+                        <span>Просторные раздевалки и душевые</span>
+                    </div>
+                </div>
+                <a href="https://2gis.kz/almaty/search/Самал%202%20зал%20Legend" target="_blank"
+                    class="btn btn--primary mt-16"
+                    style="font-size:13px; padding:12px 20px; display:block; text-align:center;">
+                    📍 Открыть в 2ГИС →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFRA FEATURES -->
+    <section class="infra-note">
+        <div class="container">
+            <div data-animate style="text-align:center; margin-bottom:40px;">
+                <span class="section-label" style="color:rgba(255,255,255,0.4);">О зале</span>
+                <h2 style="color:var(--color-white);">Атмосфера профессионального спорта</h2>
+            </div>
+            <div class="infra-note__inner">
+                <div class="infra-feat" data-animate data-delay="1">
+                    <div class="infra-feat__icon">🏟️</div>
+                    <h4>250 кв.м.</h4>
+                    <p>Просторный зал для профессиональных тренировок и соревновательной подготовки</p>
+                </div>
+                <div class="infra-feat" data-animate data-delay="2">
+                    <div class="infra-feat__icon">🪵</div>
+                    <h4>Паркет</h4>
+                    <p>Профессиональное покрытие, соответствующее стандартам международных турниров</p>
+                </div>
+                <div class="infra-feat" data-animate data-delay="3">
+                    <div class="infra-feat__icon">🅿️</div>
+                    <h4>Парковка</h4>
+                    <p>Удобная парковка для родителей и гостей прямо у входа в зал</p>
+                </div>
+                <div class="infra-feat" data-animate data-delay="4">
+                    <div class="infra-feat__icon">🧼</div>
+                    <h4>Инфраструктура</h4>
+                    <p>Просторные раздевалки, душевые и зоны отдыха для спортсменов</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner">
+                <div>
+                    <div class="footer__logo">Дарья <span>Лукашева</span></div>
+                    <p class="footer__desc">Зал Legend · Алматы, Самал 2 · 250 кв.м.</p>
+                    <div class="footer__social" style="margin-top:24px;">
+                        <a href="https://www.instagram.com/dasha.dancesport/" target="_blank" title="Instagram">📷</a>
+                        <a href="#" title="WhatsApp">💬</a>
+                        <a href="#" title="Telegram">✈️</a>
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="services.html">Услуги</a></li>
+                        <li><a href="blog.html">Блог</a></li>
+                        <li><a href="about.html">Обо мне</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4>Мессенджеры</h4>
+                    <ul>
+                        <li><a href="#">WhatsApp</a></li>
+                        <li><a href="#">Telegram</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4>Документы</h4>
+                    <ul>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                        <li><a href="#">Пользовательское соглашение</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>© 2026 Дарья Лукашева. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Обо мне — Дарья Лукашева | Наставник чемпионов</title>
+    <meta name="description"
+        content="Дарья Лукашева: Vice Asian Champion, 15 лет в профессиональном спорте. Прогрессивный тренер без давления и абьюза." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <style>
+        /* About hero */
+        .about-hero {
+            padding: 160px 0 100px;
+            background: var(--color-white);
+        }
+
+        .about-hero__inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-hero h1 {
+            margin-bottom: 20px;
+        }
+
+        .about-hero h2 {
+            font-family: var(--font-body);
+            font-size: 17px;
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: 0;
+            line-height: 1.7;
+            color: var(--color-text-muted);
+            margin-bottom: 36px;
+        }
+
+        .about-hero__portrait {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+        }
+
+        .about-hero__portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .about-hero__portrait-badge {
+            position: absolute;
+            bottom: 28px;
+            right: 28px;
+            background: var(--color-dark);
+            color: var(--color-white);
+            padding: 14px 22px;
+            border-radius: 16px;
+            text-align: right;
+        }
+
+        .about-hero__portrait-badge .b-title {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+        }
+
+        .about-hero__portrait-badge .b-sub {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Credentials */
+        .credentials {
+            padding: var(--section-py) 0;
+            background: var(--color-dark);
+        }
+
+        .credentials h2 {
+            color: var(--color-white);
+            margin-bottom: 16px;
+        }
+
+        .credentials-subtitle {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 56px;
+            max-width: 600px;
+        }
+
+        .credentials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .cred-card {
+            padding: 32px 28px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: all var(--transition);
+        }
+
+        .cred-card:hover {
+            border-color: var(--color-accent);
+            background: rgba(16, 61, 57, 0.15);
+        }
+
+        .cred-card__icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .cred-card h3 {
+            font-size: 16px;
+            color: var(--color-white);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .cred-card p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 1.55;
+        }
+
+        /* Philosophy */
+        .philosophy {
+            padding: var(--section-py) 0;
+            background: var(--color-bg);
+        }
+
+        .philosophy__intro {
+            max-width: 680px;
+            margin-bottom: 56px;
+        }
+
+        .philosophy__intro p {
+            font-size: 17px;
+            line-height: 1.75;
+            color: var(--color-text-muted);
+            margin-top: 20px;
+        }
+
+        .philosophy-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .phil-card {
+            background: var(--color-white);
+            border-radius: 20px;
+            padding: 36px 28px;
+            transition: all var(--transition);
+        }
+
+        .phil-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+        }
+
+        .phil-card__before {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #aaa;
+            text-decoration: line-through;
+            margin-bottom: 8px;
+        }
+
+        .phil-card__after {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 20px;
+        }
+
+        .phil-card__icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .phil-card h3 {
+            font-size: 18px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .phil-card p {
+            font-size: 14px;
+            color: var(--color-text-muted);
+            line-height: 1.65;
+        }
+
+        /* Media gallery */
+        .about-media {
+            padding: var(--section-py) 0;
+            background: var(--color-white);
+        }
+
+        .about-media h2 {
+            margin-bottom: 48px;
+        }
+
+        .about-media-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto auto;
+            gap: 20px;
+        }
+
+        .about-media-item {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .about-media-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .about-media-item:hover img {
+            transform: scale(1.04);
+        }
+
+        .about-media-item--tall {
+            grid-row: span 2;
+        }
+
+        .about-media-item--video {
+            cursor: pointer;
+        }
+
+        .media-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+            color: var(--color-white);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .media-ph {
+            width: 100%;
+            aspect-ratio: 4/3;
+            min-height: 240px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f0f0f0;
+            color: #999;
+            font-size: 13px;
+            gap: 10px;
+        }
+
+        .media-ph span {
+            font-size: 36px;
+        }
+
+        .media-ph-dark {
+            width: 100%;
+            aspect-ratio: 4/3;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #1a2a28;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 13px;
+            gap: 10px;
+        }
+
+        .media-ph-dark span {
+            font-size: 36px;
+        }
+
+        /* System infographic 2x2 */
+        .system-about {
+            padding: var(--section-py) 0;
+            background: var(--color-bg);
+        }
+
+        .system-about__header {
+            max-width: 600px;
+            margin-bottom: 56px;
+        }
+
+        .system-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .system-block {
+            background: var(--color-white);
+            border-radius: 20px;
+            padding: 36px 32px;
+            transition: all var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .system-block:hover {
+            border-left-color: var(--color-accent);
+            transform: translateX(4px);
+        }
+
+        .system-block__icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .system-block h3 {
+            font-size: 20px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .system-block p {
+            font-size: 15px;
+            color: var(--color-text-muted);
+            line-height: 1.65;
+        }
+
+        /* Parents */
+        .parents {
+            padding: var(--section-py) 0;
+            background: var(--color-dark);
+        }
+
+        .parents__inner {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .parents__text h2 {
+            color: var(--color-white);
+            margin-bottom: 20px;
+        }
+
+        .parents__text p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .parents-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .parent-card {
+            padding: 28px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            transition: all var(--transition);
+        }
+
+        .parent-card:hover {
+            border-color: var(--color-accent);
+            background: rgba(16, 61, 57, 0.15);
+        }
+
+        .parent-card__icon {
+            font-size: 28px;
+            margin-bottom: 14px;
+        }
+
+        .parent-card h4 {
+            font-family: var(--font-heading);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--color-white);
+            margin-bottom: 8px;
+        }
+
+        .parent-card p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.55;
+        }
+
+        /* About CTA */
+        .about-cta {
+            padding: var(--section-py) 0;
+            background: var(--color-bg);
+        }
+
+        .about-cta__inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .about-cta__form {
+            background: var(--color-white);
+            border-radius: 24px;
+            padding: 48px 40px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .about-cta__form h3 {
+            font-size: 22px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+        }
+
+        .about-cta__form .form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .about-cta__form .privacy {
+            font-size: 12px;
+            color: var(--color-text-muted);
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .scarcity-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(16, 61, 57, 0.08);
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            color: var(--color-accent);
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .dot-live {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: .4;
+            }
+        }
+
+        @media (max-width: 1024px) {
+
+            .about-hero__inner,
+            .about-cta__inner,
+            .parents__inner {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .credentials-grid,
+            .philosophy-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-media-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .parents-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .credentials-grid,
+            .philosophy-cards,
+            .system-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-media-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-hero {
+                padding: 120px 0 60px;
+            }
+
+            .about-hero__portrait {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <script>
+        (function () {
+            const dot = document.getElementById('cursorDot');
+            const glow = document.getElementById('cursorGlow');
+            let mx = 0, my = 0, gx = 0, gy = 0;
+            document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; });
+            function animateGlow() { gx += (mx - gx) * 0.12; gy += (my - gy) * 0.12; glow.style.left = gx + 'px'; glow.style.top = gy + 'px'; requestAnimationFrame(animateGlow); }
+            animateGlow();
+            document.querySelectorAll('a, button, .btn').forEach(el => { el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover')); el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover')); });
+        })();
+    </script>
+
+    <header class="header">
+        <div class="header__inner">
+            <a href="index.html" class="header__logo">Дарья <span>Лукашева</span></a>
+            <nav class="header__nav">
+                <a href="index.html">Главная</a>
+                <a href="services.html">Услуги</a>
+                <a href="blog.html">Блог</a>
+                <a href="about.html" class="active">Обо мне</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+            <div class="header__actions">
+                <a href="#" data-modal-open class="btn btn--primary">Записаться</a>
+                <div class="burger" id="burger"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </header>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu__close" id="mobileClose">✕</div>
+        <a href="index.html">Главная</a>
+        <a href="services.html">Услуги</a>
+        <a href="blog.html">Блог</a>
+        <a href="about.html">Обо мне</a>
+        <a href="contacts.html">Контакты</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero__inner">
+                <div data-animate>
+                    <span class="section-label">Дарья Лукашева</span>
+                    <h1>Стратег спортивного развития и наставник чемпионов</h1>
+                    <h2>Прогрессивный тренер международного уровня. 15 лет в профессиональном спорте. Воспитывает
+                        победителей через здоровую биомеханику и психологию, без давления, абьюза и устаревших методов.
+                    </h2>
+                    <a href="#" data-modal-open class="btn btn--primary btn--lg">Получить консультацию</a>
+                </div>
+                <div class="about-hero__portrait" data-animate data-delay="2">
+                    <img src="assets/images/photo_2026-02-21 23.08.32.jpeg" alt="Дарья Лукашева" />
+                    <div class="about-hero__portrait-badge">
+                        <div class="b-title">Вице-чемпион Азии</div>
+                        <div class="b-sub">Бронзовый Чемпион РК</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CREDENTIALS -->
+    <section class="credentials">
+        <div class="container">
+            <div data-animate>
+                <span class="section-label" style="color:rgba(255,255,255,0.4);">Статус &amp; достижения</span>
+                <h2>Факты, титулы и регалии, которые говорят за себя</h2>
+                <p class="credentials-subtitle">Подтверждённые международные статусы и медали — основа для системного
+                    наставничества.</p>
+            </div>
+            <div class="credentials-grid">
+                <div class="cred-card" data-animate data-delay="1">
+                    <div class="cred-card__icon">🎓</div>
+                    <h3>Педагогическое образование</h3>
+                    <p>Профессиональная педагогическая база — основа методичного и безопасного обучения.</p>
+                </div>
+                <div class="cred-card" data-animate data-delay="2">
+                    <div class="cred-card__icon">🏆</div>
+                    <h3>Чемпионские титулы</h3>
+                    <p>Vice Asian Champion и Bronze National Champion в категории «Взрослые» (Казахстан).</p>
+                </div>
+                <div class="cred-card" data-animate data-delay="3">
+                    <div class="cred-card__icon">⏱️</div>
+                    <h3>15 лет опыта</h3>
+                    <p>Непрерывная карьера в профессиональном спорте и наставничестве.</p>
+                </div>
+                <div class="cred-card" data-animate data-delay="4">
+                    <div class="cred-card__icon">🎖️</div>
+                    <h3>Достижения учеников</h3>
+                    <p>Сотни завоёванных медалей, стабильные финалы и призовые места на международных стартах.</p>
+                </div>
+                <div class="cred-card" data-animate data-delay="5">
+                    <div class="cred-card__icon">✨</div>
+                    <h3>Масштабные проекты</h3>
+                    <p>Режиссёр-постановщик крупнейшего благотворительного Венского бала в Казахстане.</p>
+                </div>
+                <div class="cred-card" data-animate data-delay="5">
+                    <div class="cred-card__icon">🎓</div>
+                    <h3>Наставничество</h3>
+                    <p>Выстраивание системной спортивной карьеры и передача базы другим тренерам.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY -->
+    <section class="philosophy">
+        <div class="container">
+            <div class="philosophy__intro" data-animate>
+                <span class="section-label">Философия</span>
+                <h2>Больше, чем тренер. Философия здорового чемпионства</h2>
+                <p>В спорте принято считать, что медали достаются исключительно через боль и крик. Дарья Лукашева
+                    доказывает обратное. Её подход исключает абьюз и давление. Главная задача — точно увидеть сильные
+                    стороны ученика и раскрыть его потенциал быстрее и безопаснее.</p>
+            </div>
+            <div class="philosophy-cards">
+                <div class="phil-card" data-animate data-delay="1">
+                    <div class="phil-card__icon">🧠</div>
+                    <div class="phil-card__before">Жёсткое давление</div>
+                    <div class="phil-card__after">→ Уверенность и лидерство</div>
+                    <h3>Психология</h3>
+                    <p>Профессиональная работа со страхом сцены и экологичное формирование лидерства без стресса и
+                        выгорания.</p>
+                </div>
+                <div class="phil-card" data-animate data-delay="2">
+                    <div class="phil-card__icon">🦴</div>
+                    <div class="phil-card__before">Травмы и перегрузки</div>
+                    <div class="phil-card__after">→ Умное тело</div>
+                    <h3>Биомеханика</h3>
+                    <p>Исправление вальгуса и косолапости через здоровую биомеханику с привлечением команды остеопатов и
+                        массажистов.</p>
+                </div>
+                <div class="phil-card" data-animate data-delay="3">
+                    <div class="phil-card__icon">🎯</div>
+                    <div class="phil-card__before">Хаотичные тренировки</div>
+                    <div class="phil-card__after">→ Турнирный маршрут</div>
+                    <h3>Стратегия</h3>
+                    <p>Чётко выстроенная система развития и выбор турниров для быстрого карьерного роста до
+                        международных стартов.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEDIA -->
+    <section class="about-media">
+        <div class="container">
+            <div data-animate>
+                <span class="section-label">Жизнь в танце</span>
+                <h2>Процесс и триумф: от рабочих тренировок до международных паркетов</h2>
+            </div>
+            <div class="video-hero" id="videoPoster" data-animate data-delay="1"
+                onclick="document.getElementById('videoPoster').classList.add('playing')">
+                <img src="assets/images/photo_2026-02-21 23.08.32.jpeg" alt="Дарья Лукашева — выступление"
+                    class="video-hero__poster" />
+                <div class="video-hero__overlay">
+                    <button class="video-hero__play" aria-label="Воспроизвести видео">
+                        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="30" cy="30" r="29" stroke="white" stroke-opacity="0.6" stroke-width="2" />
+                            <path d="M24 20L44 30L24 40V20Z" fill="white" />
+                        </svg>
+                    </button>
+                    <div class="video-hero__label">▶&nbsp; Смотреть видео</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <style>
+        .video-hero {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            cursor: pointer;
+            margin-top: 36px;
+            background: #000;
+        }
+
+        .video-hero__poster {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+            transition: transform 0.5s ease, filter 0.3s ease;
+        }
+
+        .video-hero:hover .video-hero__poster {
+            transform: scale(1.03);
+            filter: brightness(0.8);
+        }
+
+        .video-hero__overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            background: linear-gradient(to bottom,
+                    rgba(0, 0, 0, 0.1) 0%,
+                    rgba(0, 0, 0, 0.35) 60%,
+                    rgba(0, 0, 0, 0.6) 100%);
+        }
+
+        .video-hero__play {
+            width: 84px;
+            height: 84px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            transition: transform 0.25s ease, filter 0.25s ease;
+            filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.5));
+        }
+
+        .video-hero__play svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-hero:hover .video-hero__play {
+            transform: scale(1.12);
+            filter: drop-shadow(0 8px 32px rgba(0, 0, 0, 0.7));
+        }
+
+        .video-hero__label {
+            font-family: var(--font-body);
+            font-size: 14px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.75);
+        }
+    </style>
+
+
+    <!-- SYSTEM 2x2 -->
+    <section class="system-about">
+        <div class="container">
+            <div class="system-about__header" data-animate>
+                <span class="section-label">Система подготовки</span>
+                <h2>Из чего состоит подготовка чемпиона?</h2>
+            </div>
+            <div class="system-grid">
+                <div class="system-block" data-animate data-delay="1">
+                    <div class="system-block__icon">💃</div>
+                    <h3>Техника спортивно-бального танца</h3>
+                    <p>Глубокая академическая база + индивидуальная хореография, которая выделяет пару. Строим технику,
+                        которая не ломается под давлением соревнований.</p>
+                </div>
+                <div class="system-block" data-animate data-delay="2">
+                    <div class="system-block__icon">💪</div>
+                    <h3>Физическая подготовка</h3>
+                    <p>Обязательная ОФП, функциональные тренировки и жёсткий контроль осанки. Тело — инструмент
+                        чемпиона, им нужно правильно управлять.</p>
+                </div>
+                <div class="system-block" data-animate data-delay="3">
+                    <div class="system-block__icon">🧠</div>
+                    <h3>Ментальное состояние</h3>
+                    <p>Психологическая подготовка к международным стартам, развитие харизмы и проявленности. 50% успеха
+                        — в голове.</p>
+                </div>
+                <div class="system-block" data-animate data-delay="4">
+                    <div class="system-block__icon">✨</div>
+                    <h3>Упаковка и имидж</h3>
+                    <p>Подбор правильного образа, пошив костюма и выбор турнирной стратегии. Чемпион должен выглядеть и
+                        ощущать себя чемпионом.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARENTS -->
+    <section class="parents">
+        <div class="container">
+            <div class="parents__inner">
+                <div class="parents__text" data-animate>
+                    <span class="section-label" style="color:rgba(255,255,255,0.4);">Для родителей</span>
+                    <h2>Личный проводник в мире большого спорта</h2>
+                    <p>Родители спортсменов Дарьи не остаются один на один со сложными правилами бальных танцев.</p>
+                </div>
+                <div class="parents-cards" data-animate data-delay="2">
+                    <div class="parent-card">
+                        <div class="parent-card__icon">💬</div>
+                        <h4>Полная прозрачность</h4>
+                        <p>Постоянная коммуникация в чатах, регулярная обратная связь и трекинг прогресса ребёнка.</p>
+                    </div>
+                    <div class="parent-card">
+                        <div class="parent-card__icon">🗺️</div>
+                        <h4>Турнирный менеджмент</h4>
+                        <p>Дарья берёт на себя регистрацию на турниры и помощь в подборе идеального партнёра.</p>
+                    </div>
+                    <div class="parent-card">
+                        <div class="parent-card__icon">⏰</div>
+                        <h4>Экономия времени</h4>
+                        <p>Помощь с костюмами и готовые стратегические решения. Вы только наблюдаете за ростом.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FORM -->
+    <section class="about-cta">
+        <div class="container">
+            <div class="about-cta__inner">
+                <div data-animate>
+                    <span class="section-label">Персональная диагностика</span>
+                    <h2>Доверьте спортивную карьеру профессионалу</h2>
+                    <div class="divider"></div>
+                    <p style="font-size:16px; line-height:1.7; color:var(--color-text-muted);">
+                        Наставничество у тренера с 15-летним опытом — это самый короткий путь к стабильным финалам. На
+                        данный момент Дарья ведёт ограниченное количество действующих спортсменов (~25 человек), чтобы
+                        сохранять индивидуальный фокус на каждом.
+                    </p>
+                    <div class="scarcity-badge">
+                        <div class="dot-live"></div>
+                        ~25 спортсменов · Места ограничены
+                    </div>
+                </div>
+                <div class="about-cta__form" data-animate data-delay="2">
+                    <h3>Записаться на персональную диагностику</h3>
+                    <form class="capture-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Имя</label>
+                                <input type="text" class="form-input" placeholder="Ваше имя" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Кто будет тренироваться?</label>
+                                <select class="form-input" required>
+                                    <option value="">Выберите вариант</option>
+                                    <option>Спорт. пары и соло 5+ лет</option>
+                                    <option>Онлайн-программа / разбор видео</option>
+                                    <option>Постановка танца / хореография</option>
+                                    <option>Для тренеров</option>
+                                    <option>Другой запрос</option>
+                                </select>
+                            </div>
+
+                            <!-- Условные поля -->
+                            <div class="modal-conditional">
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Возраст обучающегося</label>
+                                    <input type="text" class="form-input" name="age"
+                                        placeholder="Например: 8 лет или 25 лет" />
+                                </div>
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Опыт в танцевальном спорте</label>
+                                    <select class="form-input" name="experience">
+                                        <option value="">Выберите опыт</option>
+                                        <option value="no">Нет опыта — начинаем с нуля</option>
+                                        <option value="1y">До 1 года</option>
+                                        <option value="1-3y">1–3 года</option>
+                                        <option value="3-7y">3–7 лет</option>
+                                        <option value="7y+">Более 7 лет</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Направление</label>
+                                    <select class="form-input" name="direction">
+                                        <option value="">Выберите направление</option>
+                                        <option value="standard">Европейская программа (Стандарт)</option>
+                                        <option value="latin">Латиноамериканская программа (Латина)</option>
+                                        <option value="both">Оба направления</option>
+                                        <option value="other-dir">Другое</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Телефон</label>
+                                <input type="tel" class="form-input" placeholder="+7 (___) ___-__-__" required />
+                            </div>
+                            <button type="submit" class="btn btn--primary w-full" style="justify-content:center;">
+                                Записаться на персональную диагностику
+                            </button>
+                            <p class="privacy">Данные защищены. Отправляя форму, вы соглашаетесь с политикой
+                                конфиденциальности.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner">
+                <div>
+                    <div class="footer__logo">Дарья <span>Лукашева</span></div>
+                    <p class="footer__desc">Тренер с 15-летним опытом · Vice Asian Champion · Постановщик Венского бала
+                    </p>
+                    <div class="footer__social" style="margin-top:24px;">
+                        <a href="https://www.instagram.com/dasha.dancesport/" target="_blank" title="Instagram">📷</a>
+                        <a href="#" title="WhatsApp">💬</a>
+                        <a href="#" title="Telegram">✈️</a>
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <h4>Меню</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="services.html">Услуги</a></li>
+                        <li><a href="blog.html">Блог</a></li>
+                        <li><a href="about.html">Обо мне</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4>Услуги</h4>
+                    <ul>
+                        <li><a href="services.html#children">Детский спорт</a></li>
+                        <li><a href="services.html#athletes">Пары и соло</a></li>
+                        <li><a href="services.html#online">Онлайн-программы</a></li>
+                        <li><a href="services.html#choreography">Постановки</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li>📍 Алматы, Самал 2, Legend</li>
+                        <li><a href="tel:+77077628263">+7 (707) 762-82-63</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Telegram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>© 2026 Дарья Лукашева. Все права защищены.</p>
+                <p><a href="#" style="color:rgba(255,255,255,0.35);">Политика конфиденциальности</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/main.js"></script>
+</body>
+
+</html>
